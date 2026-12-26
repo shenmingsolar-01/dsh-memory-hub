@@ -1,6 +1,6 @@
 # dsh-memory-hub
 
-版本：`1.1.10.3`
+版本：`1.1.10.4`
 
 多端 AI 角色的本机记忆助手：记得住、能收发、能接自己的 AI、可选支付，数据只留在自己电脑上。
 
@@ -19,6 +19,7 @@ A local memory helper for AI characters: remembers, sends between clients, conne
 - 支付：用于 Token 余额充值；按所在国家显示货币和付款方式，也能手动换国家；只给付款入口，不碰支付密码。
 - 本机：自动选端口，数据只存自己电脑；能接多少端、存多少条看本机；启动时有 2 秒科技风开场。
 - 边界：不统计、不收集，收集前先问你；可随时停用，停用不影响 AI；文字跟随系统语言。
+- 兼容：适配 DSH 0.3 的插件服务注入，工具服务按需注册，不再因 tools 注入方式变化导致整包加载失败。
 
 ### What it does (English)
 
@@ -28,6 +29,7 @@ A local memory helper for AI characters: remembers, sends between clients, conne
 - Payment: for topping up token balance; shows the local currency and methods by country, and you can switch country manually; it only gives a payment entry and never touches payment passwords.
 - Local: picks a free port and keeps data on your computer; how many clients and records fit depends on your machine; a 2-second tech splash plays at startup.
 - Boundaries: no statistics and no collection without asking you first; can be disabled anytime without affecting the AI; text follows the system language.
+- Compatibility: supports the DSH 0.3 plugin service injection; the tools service is registered through the declared injection instead of failing the whole plugin when service access changes.
 <!-- FEATURES:END -->
 
 ## 功能分类 / Feature Index

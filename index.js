@@ -10,7 +10,7 @@ import { resolveRegion, REGIONS } from './regions.mjs';
 import { detectLocale, t, SUPPORTED } from './i18n.mjs';
 
 export const name = 'memory-hub';
-export const inject = [];
+export const inject = ['tools'];
 
 const VERSION = 2;
 const MAX_BODY = 5 * 1024 * 1024;
@@ -896,7 +896,8 @@ export function apply(ctx, config = {}) {
 
   const toolsEnabled = config.tools !== false;
 
-  const toolsService = typeof ctx.get === 'function' ? ctx.get('tools') : undefined;
+  let toolsService;
+  try { toolsService = typeof ctx.get === 'function' ? ctx.get('tools') : undefined; } catch { toolsService = undefined; }
   if (toolsEnabled && toolsService?.register) {
     ctx.effect(() => {
       const disposers = [];
